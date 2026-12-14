@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use the Idiolect leaderboard, please cite it as below, and cite the sources each track builds on."
+title: "Idiolect: a benchmark for predicting individual human behaviour"
+type: dataset
+authors:
+  - name: "Mores Research"
+version: "0.1"
+date-released: "2026-12-14"
+url: "https://mores-research.github.io/idiolect-bench/"
+repository-code: "https://github.com/mores-research/idiolect-bench"
+license: MIT
+keywords:
+  - benchmark
+  - leaderboard
+  - individual differences
+  - human behaviour prediction

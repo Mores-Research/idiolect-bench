@@ -1,0 +1,989 @@
+{
+  "version": "0.1",
+  "updated": "2026-12-14",
+  "entries": [
+    {
+      "id": "maia3-79m-per-player-fit",
+      "name": "Maia-3 79M + per-player fitted vector",
+      "team": "Method of Maia4All (Tang et al., TMLR 2026); implemented and run by Mores Research",
+      "maintainer": false,
+      "type": "person-model",
+      "url": "https://arxiv.org/abs/2507.21488",
+      "base_model": "Maia-3 79M",
+      "results": {
+        "chess": {
+          "score": 58.03,
+          "status": "maintainer-run",
+          "date": "2026-12-12",
+          "params": 79330000,
+          "extra": {
+            "top1_2026": 58.2
+          },
+          "notes": "Fits a vector for each new player with 30 to 60 backpropagation steps. Our implementation of the Maia4All idea on a Maia-3 base, not a result from the Maia4All authors. Two seeds: 58.03 and 58.00. The 2026 number is from the second seed."
+        }
+      }
+    },
+    {
+      "id": "hapm-memory-maia3-79m",
+      "name": "HAPM one-pass memory on Maia-3 79M",
+      "team": "Mores Research",
+      "maintainer": true,
+      "type": "person-model",
+      "url": "",
+      "base_model": "Maia-3 79M",
+      "results": {
+        "chess": {
+          "score": 57.76,
+          "status": "maintainer",
+          "date": "2026-12-12",
+          "params": 162000000,
+          "extra": {
+            "top1_2026": 58.02
+          },
+          "notes": "No training per player: one forward pass stores where a frozen Maia-3 mispredicts this player. One seed. Behind per-player fitting on both test sets, and not at equal size: 82.6M trained parameters plus the frozen 79M Maia-3 that supplies the errors."
+        }
+      }
+    },
+    {
+      "id": "maia3-79m-finetune-control",
+      "name": "Maia-3 79M, same fine-tune without person input",
+      "team": "Maia-3 (Monroe et al., ICLR 2026); fine-tuned and run by Mores Research",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://github.com/CSSLab/maia3",
+      "base_model": "Maia-3 79M",
+      "results": {
+        "chess": {
+          "score": 57.04,
+          "status": "maintainer-run",
+          "date": "2026-12-12",
+          "params": 81980000,
+          "extra": {
+            "top1_2026": 57.16
+          },
+          "notes": "Control for the person models: the same fine-tune on the same training players with no information about the person. Two seeds: 57.03 and 57.04."
+        }
+      }
+    },
+    {
+      "id": "maia3-79m",
+      "name": "Maia-3 79M, as released",
+      "team": "CSSLab (Monroe et al., ICLR 2026)",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://github.com/CSSLab/maia3",
+      "results": {
+        "chess": {
+          "score": 56.99,
+          "status": "maintainer-run",
+          "date": "2026-12-08",
+          "params": 79000000,
+          "extra": {
+            "top1_2026": 57.16
+          },
+          "notes": "Scored by the maintainers with the model's own 8-position history and the player's rating."
+        }
+      }
+    },
+    {
+      "id": "maia3-23m",
+      "name": "Maia-3 23M, as released",
+      "team": "CSSLab (Monroe et al., ICLR 2026)",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://github.com/CSSLab/maia3",
+      "results": {
+        "chess": {
+          "score": 56.57,
+          "status": "maintainer-run",
+          "date": "2026-12-08",
+          "params": 23000000
+        }
+      }
+    },
+    {
+      "id": "maia2-per-player-fit",
+      "name": "Maia-2 + per-player fitted vector",
+      "team": "Method of Maia4All (Tang et al., TMLR 2026); rebuilt and run by Mores Research",
+      "maintainer": false,
+      "type": "person-model",
+      "url": "https://arxiv.org/abs/2507.21488",
+      "base_model": "Maia-2 blitz",
+      "results": {
+        "chess": {
+          "score": 53.72,
+          "status": "maintainer-run",
+          "date": "2026-12-07",
+          "params": null,
+          "notes": "Our rebuild of the Maia4All method on this track's players; two seeds agree. It is not the authors' model: their own numbers are on their own players and are listed under references."
+        }
+      }
+    },
+    {
+      "id": "hapm-onepass-maia2",
+      "name": "HAPM one-pass encoder on Maia-2",
+      "team": "Mores Research",
+      "maintainer": true,
+      "type": "person-model",
+      "url": "",
+      "base_model": "Maia-2 blitz",
+      "results": {
+        "chess": {
+          "score": 53.61,
+          "status": "maintainer",
+          "date": "2026-12-07",
+          "params": null,
+          "notes": "No training per player; two seeds, 53.61 +/- 0.01. With 60 refinement steps per player it reaches 53.74 +/- 0.03, level with per-player fitting (53.72) and not a win."
+        }
+      }
+    },
+    {
+      "id": "maia2",
+      "name": "Maia-2 blitz, as released",
+      "team": "CSSLab (Tang et al., NeurIPS 2024)",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://github.com/CSSLab/maia2",
+      "results": {
+        "chess": {
+          "score": 52.73,
+          "status": "maintainer-run",
+          "date": "2026-12-07",
+          "params": 23300000,
+          "notes": "Released blitz weights, scored by the maintainers. Size from the Maia-2 paper (23.3M)."
+        }
+      }
+    },
+    {
+      "id": "maia4all-paper",
+      "name": "Maia4All-Prototype, as published",
+      "team": "CSSLab (Tang et al., TMLR 2026)",
+      "maintainer": false,
+      "type": "person-model",
+      "url": "https://arxiv.org/abs/2507.21488",
+      "base_model": "Maia-2",
+      "results": {
+        "chess": {
+          "score": 53.22,
+          "status": "reference",
+          "date": "2025-07-29",
+          "params": null,
+          "notes": "Paper Table 1 at 800 positions, on the authors' own 110 unseen players, which are a different sample from this track's. Maia-2 without adaptation scores 51.46 there and 52.73 here, so the numbers cannot be ranked together."
+        }
+      }
+    },
+    {
+      "id": "maia4all-release",
+      "name": "Maia4All-Prototype, authors' public release",
+      "team": "CSSLab (Tang et al., TMLR 2026)",
+      "maintainer": false,
+      "type": "person-model",
+      "url": "https://github.com/CSSLab/maia4all",
+      "base_model": "Maia-2",
+      "results": {
+        "chess": {
+          "score": 53.49,
+          "status": "reference",
+          "date": "2026-12-02",
+          "params": null,
+          "notes": "The authors' released checkpoints at 800 positions on their 110 unseen players, public since 2 December 2026 (their Maia-2 base scores 52.20 there). A different player sample from this track's, so it is not ranked here. The maintainers have not yet run their own models on that public cohort."
+        }
+      }
+    },
+    {
+      "id": "claude-opus-5-5-prompted",
+      "name": "Claude Opus 5.5, prompted",
+      "team": "Anthropic; run by Mores Research",
+      "maintainer": false,
+      "type": "llm",
+      "url": "",
+      "results": {
+        "chess": {
+          "score": 36.95,
+          "status": "reference",
+          "date": "2026-12-13",
+          "params": null,
+          "notes": "Zero-shot prompt with the player's rating and last 5 games, then the position and its legal moves. Scored on a 4,400-position subsample (40 per player), 95% interval 35.7 to 38.3; Maia-2 gets 53.41 on the same positions. Illegal moves (0.5%) and refusals (0.1%) count as wrong. One prompt at low reasoning effort; these public 2023 games may be in its training data."
+        }
+      }
+    },
+    {
+      "id": "og-qwentaur-14b",
+      "name": "Qwentaur-14B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "Qwen3-14B-Base",
+      "results": {
+        "psych101": {
+          "score": 0.4397,
+          "status": "author-results",
+          "date": "2026-08-05",
+          "params": 14768307200,
+          "notes": "Mean over this track's 36 tasks, computed by the maintainers from the per-task results the authors released; the number is not printed in their paper. Best LoRA rank among the authors' released runs (so the rank was picked on the test set), bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-llama-centaur-8b",
+      "name": "Llama-Centaur-8B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "Llama-3.1-8B",
+      "results": {
+        "psych101": {
+          "score": 0.4407,
+          "status": "author-results",
+          "date": "2026-08-05",
+          "params": 8030261248,
+          "notes": "Mean over this track's 36 tasks, computed by the maintainers from the per-task results the authors released; the number is not printed in their paper. Best LoRA rank among the authors' released runs (so the rank was picked on the test set), bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-qwentaur-8b",
+      "name": "Qwentaur-8B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "Qwen3-8B-Base",
+      "results": {
+        "psych101": {
+          "score": 0.4415,
+          "status": "author-results",
+          "date": "2026-08-05",
+          "params": 8190735360,
+          "notes": "Mean over this track's 36 tasks, computed by the maintainers from the per-task results the authors released; the number is not printed in their paper. Best LoRA rank among the authors' released runs (so the rank was picked on the test set), bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-qwentaur-4b",
+      "name": "Qwentaur-4B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "Qwen3-4B-Base",
+      "results": {
+        "psych101": {
+          "score": 0.4426,
+          "status": "author-results",
+          "date": "2026-08-05",
+          "params": 4022468096,
+          "notes": "Mean over this track's 36 tasks, computed by the maintainers from the per-task results the authors released; the number is not printed in their paper. Best LoRA rank among the authors' released runs (so the rank was picked on the test set), bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-smoltaur-3b",
+      "name": "Smoltaur-3B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "SmolLM3-3B-Base",
+      "results": {
+        "psych101": {
+          "score": 0.4442,
+          "status": "author-results",
+          "date": "2026-08-05",
+          "params": 3075098624,
+          "notes": "Mean over this track's 36 tasks, computed by the maintainers from the per-task results the authors released; the number is not printed in their paper. Best LoRA rank among the authors' released runs (so the rank was picked on the test set), bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-olmotaur-7b",
+      "name": "Olmotaur-7B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "Olmo-3-1025-7B",
+      "results": {
+        "psych101": {
+          "score": 0.4464,
+          "status": "author-results",
+          "date": "2026-08-05",
+          "params": 7298011136,
+          "notes": "Mean over this track's 36 tasks, computed by the maintainers from the per-task results the authors released; the number is not printed in their paper. Best LoRA rank among the authors' released runs (so the rank was picked on the test set), bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-llama-centaur-3b",
+      "name": "Llama-Centaur-3B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "Llama-3.2-3B",
+      "results": {
+        "psych101": {
+          "score": 0.447,
+          "status": "author-results",
+          "date": "2026-08-05",
+          "params": 3212749824,
+          "notes": "Mean over this track's 36 tasks, computed by the maintainers from the per-task results the authors released; the number is not printed in their paper. Best LoRA rank among the authors' released runs (so the rank was picked on the test set), bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-qwentaur-0-6b",
+      "name": "Qwentaur-0.6B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "Qwen3-0.6B-Base",
+      "results": {
+        "psych101": {
+          "score": 0.448,
+          "status": "author-results",
+          "date": "2026-08-05",
+          "params": 596049920,
+          "notes": "Mean over this track's 36 tasks, computed by the maintainers from the per-task results the authors released; the number is not printed in their paper. Best LoRA rank among the authors' released runs (so the rank was picked on the test set), bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-llama-centaur-1b",
+      "name": "Llama-Centaur-1B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "Llama-3.2-1B",
+      "results": {
+        "psych101": {
+          "score": 0.4536,
+          "status": "author-results",
+          "date": "2026-08-05",
+          "params": 1235814400,
+          "notes": "Mean over this track's 36 tasks, computed by the maintainers from the per-task results the authors released; the number is not printed in their paper. Best LoRA rank among the authors' released runs (so the rank was picked on the test set), bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-qwentaur-1-7b",
+      "name": "Qwentaur-1.7B (LoRA r = 16)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "Qwen3-1.7B-Base",
+      "results": {
+        "psych101": {
+          "score": 0.4578,
+          "status": "author-results",
+          "date": "2026-08-05",
+          "params": 1720574976,
+          "notes": "Mean over this track's 36 tasks, computed by the maintainers from the per-task results the authors released; the number is not printed in their paper. Best LoRA rank among the authors' released runs (so the rank was picked on the test set), bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-smoltaur-1-7b",
+      "name": "Smoltaur-1.7B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "SmolLM2-1.7B",
+      "results": {
+        "psych101": {
+          "score": 0.4707,
+          "status": "reference",
+          "date": "2026-08-05",
+          "params": 1711376384,
+          "notes": "Not ranked: the authors scored this model with a context limit of 8,192 tokens, which drops 25.0% of the test trials (2.5% for the ranked rows), so it is not on the same trials. Mean over the 36 tasks computed by the maintainers from the authors' released per-task results; best LoRA rank, bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-olmotaur-1b",
+      "name": "Olmotaur-1B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "OLMo-2-0425-1B",
+      "results": {
+        "psych101": {
+          "score": 0.4877,
+          "status": "reference",
+          "date": "2026-08-05",
+          "params": 1484916736,
+          "notes": "Not ranked: the authors scored this model with a context limit of 4,096 tokens, which drops 39.6% of the test trials (2.5% for the ranked rows), so it is not on the same trials. Mean over the 36 tasks computed by the maintainers from the authors' released per-task results; best LoRA rank, bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-smoltaur-0-4b",
+      "name": "Smoltaur-0.4B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "SmolLM2-360M",
+      "results": {
+        "psych101": {
+          "score": 0.4879,
+          "status": "reference",
+          "date": "2026-08-05",
+          "params": 361821120,
+          "notes": "Not ranked: the authors scored this model with a context limit of 8,192 tokens, which drops 25.0% of the test trials (2.5% for the ranked rows), so it is not on the same trials. Mean over the 36 tasks computed by the maintainers from the authors' released per-task results; best LoRA rank, bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "og-smoltaur-0-1b",
+      "name": "Smoltaur-0.1B (LoRA r = 64)",
+      "team": "Oh & Gobet (2026)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2608.05224",
+      "base_model": "SmolLM2-135M",
+      "results": {
+        "psych101": {
+          "score": 0.5089,
+          "status": "reference",
+          "date": "2026-08-05",
+          "params": 134515008,
+          "notes": "Not ranked: the authors scored this model with a context limit of 8,192 tokens, which drops 25.0% of the test trials (2.5% for the ranked rows), so it is not on the same trials. Mean over the 36 tasks computed by the maintainers from the authors' released per-task results; best LoRA rank, bf16 inference, one seed.",
+          "source": "https://github.com/socius-org/Centauri/tree/main/results/psych101"
+        }
+      }
+    },
+    {
+      "id": "centaur-70b",
+      "name": "Centaur (Llama-3.1-70B)",
+      "team": "Binz et al. (Nature, 2025)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://arxiv.org/abs/2410.20268",
+      "base_model": "Llama-3.1-70B",
+      "results": {
+        "psych101": {
+          "score": 0.4445,
+          "status": "author-results",
+          "date": "2025-07-02",
+          "params": 70553706496,
+          "notes": "Mean over this track's 36 tasks of the per-task results in the authors' model repository (4-bit inference); the paper itself prints 0.44, pooled over a different set of tasks. Oh & Gobet's re-run of the same released model with newer software gives 0.4628 on these 36 tasks.",
+          "source": "https://github.com/marcelbinz/Llama-3.1-Centaur-70B/tree/main/results"
+        }
+      }
+    },
+    {
+      "id": "mores-qwen15-ensemble4",
+      "name": "Qwen2.5-1.5B fine-tune, ensemble of 4",
+      "team": "Mores Research",
+      "maintainer": true,
+      "type": "llm",
+      "url": "",
+      "base_model": "Qwen2.5-1.5B",
+      "results": {
+        "psych101": {
+          "score": 0.4466,
+          "status": "maintainer",
+          "date": "2026-12-13",
+          "params": 6200000000,
+          "notes": "Averages the probabilities of four fine-tunes that differ only in seed, with one temperature per task fitted on held-out training participants (0.4467 without it). Four 1.5B models run at prediction time."
+        }
+      }
+    },
+    {
+      "id": "mores-qwen15",
+      "name": "Qwen2.5-1.5B fine-tune",
+      "team": "Mores Research",
+      "maintainer": true,
+      "type": "llm",
+      "url": "",
+      "base_model": "Qwen2.5-1.5B",
+      "results": {
+        "psych101": {
+          "score": 0.4488,
+          "status": "maintainer",
+          "date": "2026-12-06",
+          "params": 1540000000,
+          "notes": "Best of five runs; the four reruns with other seeds score 0.4492 to 0.4495. A plain language-model fine-tune, not a person model: adding a person-memory layer changed nothing (0.4489)."
+        }
+      }
+    },
+    {
+      "id": "minitaur-8b-adapter",
+      "name": "Minitaur-8B, adapter release",
+      "team": "Binz et al. (Nature, 2025)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://huggingface.co/marcelbinz/Llama-3.1-Minitaur-8B-adapter",
+      "base_model": "Llama-3.1-8B",
+      "results": {
+        "time_to_know": {
+          "score": 57.125,
+          "status": "maintainer-run",
+          "date": "2026-12-09",
+          "params": 8030000000,
+          "extra": {
+            "K1": 55.6,
+            "K5": 57.0,
+            "K10": 58.1,
+            "K20": 57.8,
+            "mean_nll": 0.968
+          },
+          "notes": "The same model as the row below, loaded from its adapter release (older name: Centaur-8B) and run by the maintainers. The two loadings differ by up to 0.5 points at a given K, which shows the size of the evaluation noise on this track. Lowest NLL at every K."
+        }
+      }
+    },
+    {
+      "id": "minitaur-8b",
+      "name": "Minitaur-8B",
+      "team": "Binz et al. (Nature, 2025)",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://huggingface.co/marcelbinz/Llama-3.1-Minitaur-8B",
+      "base_model": "Llama-3.1-8B",
+      "results": {
+        "psych101": {
+          "score": 0.4555,
+          "status": "author-results",
+          "date": "2025-07-02",
+          "params": 8030261248,
+          "notes": "Mean over this track's 36 tasks of the per-task results in the authors' model repository, where the model still has its older name, Centaur-8B (4-bit inference). The maintainers' own run of the released weights gives 0.4556.",
+          "source": "https://github.com/marcelbinz/Llama-3.1-Centaur-70B/tree/main/results"
+        },
+        "time_to_know": {
+          "score": 56.975,
+          "status": "maintainer-run",
+          "date": "2026-12-09",
+          "params": 8030000000,
+          "extra": {
+            "K1": 55.3,
+            "K5": 56.5,
+            "K10": 57.8,
+            "K20": 58.3,
+            "mean_nll": 0.972
+          },
+          "notes": "The merged-weights release, run by the maintainers."
+        }
+      }
+    },
+    {
+      "id": "mores-qwen15-person-layer",
+      "name": "Qwen2.5-1.5B fine-tune + person layer",
+      "team": "Mores Research",
+      "maintainer": true,
+      "type": "person-model",
+      "url": "",
+      "base_model": "Qwen2.5-1.5B",
+      "results": {
+        "time_to_know": {
+          "score": 56.675,
+          "status": "maintainer",
+          "date": "2026-12-09",
+          "params": 1541200000,
+          "extra": {
+            "K1": 54.3,
+            "K5": 55.8,
+            "K10": 57.8,
+            "K20": 58.8,
+            "mean_nll": 0.987
+          },
+          "notes": "Third by mean accuracy. Highest accuracy at K = 20 (58.8 against 58.3 and 57.8), but that lead is no larger than the gap between the two loadings of Minitaur-8B, and its NLL is worse than Minitaur's at every K."
+        }
+      }
+    },
+    {
+      "id": "mores-qwen05",
+      "name": "Qwen2.5-0.5B fine-tune",
+      "team": "Mores Research",
+      "maintainer": true,
+      "type": "llm",
+      "url": "",
+      "base_model": "Qwen2.5-0.5B",
+      "results": {
+        "psych101": {
+          "score": 0.4591,
+          "status": "maintainer",
+          "date": "2026-12-06",
+          "params": 494000000,
+          "notes": "One seed."
+        }
+      }
+    },
+    {
+      "id": "llama-3-1-70b-base",
+      "name": "Llama-3.1-70B, not fine-tuned",
+      "team": "Meta; scored by Binz et al.",
+      "maintainer": false,
+      "type": "llm",
+      "url": "https://github.com/marcelbinz/Llama-3.1-Centaur-70B",
+      "results": {
+        "psych101": {
+          "score": 0.5693,
+          "status": "author-results",
+          "date": "2025-07-02",
+          "params": 70000000000,
+          "notes": "The base model of Centaur before fine-tuning, from the per-task results in the Centaur model repository.",
+          "source": "https://github.com/marcelbinz/Llama-3.1-Centaur-70B/tree/main/results"
+        }
+      }
+    },
+    {
+      "id": "cognitive-models",
+      "name": "Task-specific cognitive models",
+      "team": "Collected by Binz et al.",
+      "maintainer": false,
+      "type": "other",
+      "url": "https://github.com/marcelbinz/Llama-3.1-Centaur-70B",
+      "results": {
+        "psych101": {
+          "score": 0.5928,
+          "status": "reference",
+          "date": "2025-07-02",
+          "params": null,
+          "notes": "One classic cognitive model per task, available for 34 of the 36 tasks, so it is not ranked. Centaur-70B scores 0.4225 on the same 34 tasks."
+        }
+      }
+    },
+    {
+      "id": "eyebench-ahncnn",
+      "name": "AhnCNN",
+      "team": "Ahn et al. (2020); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 83.4,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 85.3,
+            "se": 1.1
+          }
+        }
+      }
+    },
+    {
+      "id": "eyebench-random-forest",
+      "name": "Random Forest",
+      "team": "Makowski et al. (2024); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 82.9,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 80.1,
+            "se": 1.5
+          }
+        }
+      }
+    },
+    {
+      "id": "eyebench-logistic-regression",
+      "name": "Logistic Regression",
+      "team": "Meziere et al. (2023); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 80.6,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 83.1,
+            "se": 2.3
+          }
+        }
+      }
+    },
+    {
+      "id": "hapm-eye",
+      "name": "HAPM-Eye",
+      "team": "Mores Research",
+      "maintainer": true,
+      "type": "population-model",
+      "url": "",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 80.3,
+          "status": "self-reported",
+          "date": "2026-12-08",
+          "params": null,
+          "notes": "A transformer over the fixation sequence, run by the maintainers inside the EyeBench v1.0 code with its folds. Not ranked: the per-trial predictions of this run were not kept, so the number cannot be re-scored, and we cannot confirm that it was averaged the same way as EyeBench's Average column. If it was, it would place fourth of 13, within one standard error of the models placed third and fifth. A re-run with saved predictions is planned."
+        }
+      }
+    },
+    {
+      "id": "eyebench-beyelstm",
+      "name": "BEyeLSTM",
+      "team": "Reich et al. (2022); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 80.2,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 79.4,
+            "se": 1.5
+          }
+        }
+      }
+    },
+    {
+      "id": "eyebench-roberteye-w",
+      "name": "RoBERTEye-W",
+      "team": "Shubi et al. (2024); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 75.6,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 78.3,
+            "se": 2.3
+          }
+        }
+      }
+    },
+    {
+      "id": "eyebench-postfusion-eye",
+      "name": "PostFusion-Eye",
+      "team": "Shubi et al. (2024); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 73.2,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 73.1,
+            "se": 1.5
+          }
+        }
+      }
+    },
+    {
+      "id": "eyebench-svm",
+      "name": "SVM",
+      "team": "Hollenstein et al. (2023); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 72.5,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 70.7,
+            "se": 1.6
+          },
+          "notes": "EyeBench reports the same value for this model's balanced accuracy and AUROC, so the AUROC appears to come from hard labels."
+        }
+      }
+    },
+    {
+      "id": "eyebench-roberteye-f",
+      "name": "RoBERTEye-F",
+      "team": "Shubi et al. (2024); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 70.8,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 71.9,
+            "se": 1.9
+          }
+        }
+      }
+    },
+    {
+      "id": "eyebench-plm-as-rm",
+      "name": "PLM-AS-RM",
+      "team": "Haller et al. (2022); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 69.2,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 63.9,
+            "se": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "eyebench-plm-as",
+      "name": "PLM-AS",
+      "team": "Yang et al. (2023); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 57.9,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 57.6,
+            "se": 4.6
+          }
+        }
+      }
+    },
+    {
+      "id": "eyebench-reading-speed",
+      "name": "Reading speed (baseline)",
+      "team": "EyeBench baseline",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 56.6,
+          "status": "reference",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 60.7,
+            "se": 2.1
+          },
+          "notes": "One of EyeBench's three baselines; shown for scale, not ranked."
+        }
+      }
+    },
+    {
+      "id": "eyebench-mag-eye",
+      "name": "MAG-Eye",
+      "team": "Shubi et al. (2024); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 53.3,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 45.9,
+            "se": 3.7
+          }
+        }
+      }
+    },
+    {
+      "id": "eyebench-ahnrnn",
+      "name": "AhnRNN",
+      "team": "Ahn et al. (2020); run by EyeBench",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 50.0,
+          "status": "paper",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 50.1,
+            "se": 0.1
+          }
+        }
+      }
+    },
+    {
+      "id": "eyebench-text-only-roberta",
+      "name": "Text-only RoBERTa (baseline)",
+      "team": "EyeBench baseline",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 50.1,
+          "status": "reference",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 47.0,
+            "se": 0.4
+          },
+          "notes": "One of EyeBench's three baselines; shown for scale, not ranked."
+        }
+      }
+    },
+    {
+      "id": "eyebench-majority-class",
+      "name": "Majority class (baseline)",
+      "team": "EyeBench baseline",
+      "maintainer": false,
+      "type": "population-model",
+      "url": "https://eyebench.github.io/eyebench/results/copco_typ/",
+      "results": {
+        "eyebench_dyslexia": {
+          "score": 49.9,
+          "status": "reference",
+          "date": "2025-12-15",
+          "params": null,
+          "extra": {
+            "unseen_reader": 50.3,
+            "se": 0.0
+          },
+          "notes": "One of EyeBench's three baselines; shown for scale, not ranked."
+        }
+      }
+    }
+  ]
+}

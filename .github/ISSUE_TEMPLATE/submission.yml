@@ -1,0 +1,97 @@
+name: Leaderboard submission
+description: Submit results to the Idiolect leaderboard. No model code is needed.
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in with exact results. We need the scores and the predictions files that produced them, not your model code. Track specs are in [`tracks/`](https://github.com/mores-research/idiolect-bench/tree/main/tracks).
+
+        A bot checks the form about a minute after you submit and comments with the result. You can edit the issue to fix anything it reports. A maintainer then lists the entry as **Self-reported**. On tracks that can be re-scored from a predictions file it becomes **Verified** once the maintainers have re-scored yours.
+
+        Do not attach test data or gold labels. By submitting you agree that the contents of this form are shown on the public leaderboard and stored in the repository under CC BY 4.0.
+  - type: input
+    id: system_name
+    attributes:
+      label: System name
+      placeholder: "My person model v1"
+    validations:
+      required: true
+  - type: input
+    id: team
+    attributes:
+      label: Team, lab or developer
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Paper or repo URL
+      description: A public https:// link that describes the system.
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: input
+    id: model_type
+    attributes:
+      label: Model type
+      description: "One of: person-model (has a part that is specific to one person), population-model (one model for everybody), llm (a language model used as the predictor), other."
+      placeholder: "person-model"
+    validations:
+      required: true
+  - type: input
+    id: base_model
+    attributes:
+      label: Base model
+      placeholder: "e.g. Maia-3 79M, Qwen2.5-1.5B, none"
+  - type: input
+    id: params
+    attributes:
+      label: Parameters
+      description: Total parameters used at prediction time, as a whole number. Count every model in an ensemble and any frozen model.
+      placeholder: "e.g. 79M or 1.5B"
+    validations:
+      required: true
+  - type: input
+    id: chess
+    attributes:
+      label: "Chess top-1 accuracy (%)"
+      placeholder: "leave empty if not entered"
+  - type: input
+    id: psych101
+    attributes:
+      label: "Psych-101 NLL"
+      placeholder: "leave empty if not entered"
+  - type: input
+    id: time_to_know
+    attributes:
+      label: "Time-to-know accuracy at K = 1, 5, 10, 20 (%)"
+      placeholder: "four numbers, e.g. 54.3, 55.8, 57.8, 58.8"
+  - type: input
+    id: eyebench
+    attributes:
+      label: "EyeBench dyslexia AUROC"
+      placeholder: "0 to 100; leave empty if not entered"
+  - type: textarea
+    id: predictions
+    attributes:
+      label: Predictions files
+      description: Attach or link one predictions file per scored track, in the format the track spec gives. Do not attach test data or gold labels.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Seeds, compute, deviations from the protocol, and what the model was trained on. Shown on the leaderboard (first 1,000 characters).
+  - type: checkboxes
+    id: attest
+    attributes:
+      label: Declarations
+      options:
+        - label: Test people were not used for training or tuning, from any source.
+          required: true
+        - label: The numbers come from the predictions files I attached or linked.
+          required: true
+        - label: I used external data beyond the track's training split (described in the notes).

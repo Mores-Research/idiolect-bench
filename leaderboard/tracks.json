@@ -1,0 +1,172 @@
+{
+  "version": "0.1",
+  "repo": "https://github.com/mores-research/idiolect-bench",
+  "tracks": [
+    {
+      "id": "chess",
+      "name": "Chess",
+      "title": "Chess: the next move of one player",
+      "metric": "Top-1 accuracy (%)",
+      "higher_is_better": true,
+      "decimals": 2,
+      "range": [
+        0,
+        100
+      ],
+      "task": "Predict the exact next move of one Lichess player, after reading that player's earlier positions. The player is held out from everything the entrant trains; the frozen base models may have seen the games (see the notes).",
+      "data": "Lichess open database (CC0), rated blitz games with clocks, October to December 2023. 110 held-out players drawn by the maintainers: 10 from each of 11 rating bins (under 1100, 100-point bins from 1100 to 1999, 2000 and above).",
+      "context": "The player's first 800 positions (about 20 games). The first 10 plies of every game and positions where either side has under 30 seconds are left out, following the Maia4All protocol.",
+      "scored_on": "The player's last 2,048 positions: 110 x 2,048 = 225,280 moves, the same rows for every model.",
+      "predictions": "CSV with columns player_id, position_id, move_uci.",
+      "verifiable": false,
+      "verify_note": "The list of test players and positions is not published yet, so an outside predictions file cannot cover the track's test rows. Outside entries are listed as references until version 0.2.",
+      "caption": "Top-1 accuracy (%) on 225,280 later moves of 110 held-out Lichess blitz players. Person models read each player's first 800 positions. Higher is better.",
+      "extra_columns": [
+        {
+          "key": "top1_2026",
+          "label": "2026 players",
+          "decimals": 2,
+          "help": "Same model on 108 new players from August to October 2026, after every base model's training window. Not used for ranking."
+        }
+      ],
+      "notes": [
+        "Base-model overlap. Maia-3 was trained on Lichess games from January 2023 to July 2025, and the public Maia-2 weights on games up to November 2023. Both windows cover this track's 2023 test games, so the base models may have seen them. Every row on the same base is affected alike, which keeps the comparison between methods fair, but the absolute numbers are optimistic. The 2026 column re-scores the Maia-3 79M rows on 108 players from August to October 2026, after the training window; the order of the methods is unchanged there.",
+        "Player sample. The 110 players were drawn by the maintainers with the Maia4All recipe. They are not the Maia4All authors' test players. The authors published their own 110 players and checkpoints on 2 December 2026; their numbers are listed as references, and no model on this board has been run on that public cohort yet. Moving this track to the public cohort is planned for version 0.2.",
+        "Each number is over 225,280 moves but only 110 players. Repeats of one recipe with a new seed differ by about 0.1 points, so smaller gaps are ties.",
+        "The list of players and positions for this track is not published yet, so an outside team cannot reproduce it exactly. Until it is, outside entries on this track are measured on their own player sample and listed as unranked references."
+      ],
+      "spec": "tracks/chess.md"
+    },
+    {
+      "id": "psych101",
+      "name": "Psych-101",
+      "title": "Psych-101: held-out participants",
+      "metric": "NLL",
+      "higher_is_better": false,
+      "decimals": 4,
+      "range": [
+        0,
+        10
+      ],
+      "task": "Predict the responses of held-out participants in the Psych-101 collection of psychology experiments.",
+      "data": "The held-out participants of Psych-101 (Binz et al., Nature 2025), on the 36 tasks that Centaur's evaluation code scores with its standard metric; the 10 tasks with longer, multi-token responses are left out. 5,795 transcripts by the maintainers' count. The test split is gated on Hugging Face under CC BY-ND 4.0 with a condition not to redistribute it; request access there. It is not redistributed here.",
+      "context": "Each transcript up to the response being predicted. The participant's own earlier responses in that transcript are allowed context.",
+      "scored_on": "Every response in every held-out transcript of the 36 tasks.",
+      "predictions": "JSON Lines, one line per held-out transcript: experiment, participant, nll.",
+      "verifiable": false,
+      "verify_note": "The score cannot be re-computed from a predictions file, because the gated test split is needed. An entry is ranked only after the maintainers re-run a released checkpoint, and is then labelled Maintainer run.",
+      "caption": "Negative log-likelihood of held-out participants' responses on Psych-101 (36 tasks), averaged within each task and then across tasks. Lower is better.",
+      "extra_columns": [],
+      "notes": [
+        "Sources for other teams' rows: per-task result files in the Centaur model repository (commit 05d734a) and in Oh & Gobet's repository (commit 5e22a0c), read on 14 December 2026.",
+        "The metric follows Centaur's evaluation code: cross-entropy on the response tokens of each transcript, averaged per transcript, then within each task, then across the 36 tasks.",
+        "Rows from different teams were not scored with the same software, numeric precision or tokenizer, and that matters: the same released Centaur-70B scores 0.4445 in its authors' files and 0.4628 in Oh & Gobet's re-run with newer software. Read gaps of about 0.01 between rows from different teams as ties.",
+        "Oh & Gobet's rows use the best LoRA rank of their sweep. At the main setting of their paper (rank 16) the same models score 0.4452 (Qwentaur-14B), 0.4480 (Llama-Centaur-8B), 0.4491 (Qwentaur-8B) and 0.4509 (Qwentaur-4B), all behind Centaur-70B.",
+        "Ranked rows are scored with a context limit of 32,768 tokens, which drops about 2.5% of the test trials in Oh & Gobet's runs. Four of their models have shorter limits and lose 25 to 40% of the trials; they are listed below the table and not ranked.",
+        "Run-to-run noise of one recipe is about 0.0007: five seeds of the maintainers' 1.5B fine-tune span 0.4488 to 0.4495.",
+        "Sizes of other teams' models are the parameter counts of their base models; LoRA adapter weights are not counted.",
+        "A submitted NLL cannot be re-scored from a predictions file alone, because that needs the model and the gated test split. An outside entry stays Self-reported until the maintainers re-run a released checkpoint; it is then ranked and labelled Maintainer run.",
+        "At least some held-out participants also appear in ungated per-study datasets published by the Psych-101 authors, and in the original studies' own data. Training on held-out participants from any source is not allowed. A predictions file cannot show whether this rule was kept, so the declaration in a submission is taken on trust."
+      ],
+      "spec": "tracks/psych101.md"
+    },
+    {
+      "id": "time_to_know",
+      "name": "Time-to-know",
+      "title": "Time-to-know: how fast a model learns a new person",
+      "metric": "Mean accuracy over K (%)",
+      "higher_is_better": true,
+      "decimals": 2,
+      "range": [
+        0,
+        100
+      ],
+      "task": "Show the model the first K trials of a held-out person, then predict that person's later choices. Repeat for K = 1, 5, 10 and 20.",
+      "data": "Held-out Psych-101 participants with at least 30 trials in a task, up to 30 participants per task: 6,680 test trials. Built from the gated Psych-101 test split, which is not redistributed here; a script in the repository rebuilds the list of test trials from your own copy.",
+      "context": "Only the participant's first K trials. The later answers are never shown.",
+      "scored_on": "10 fixed later trials per participant (none of the first 20), the same trials at every K and for every model.",
+      "predictions": "CSV with columns participant_id, K, trial_index, predicted_choice, p_actual.",
+      "verifiable": true,
+      "verify_note": "The maintainers re-score the predictions file against their own list of test trials. A file built from a different list is refused.",
+      "caption": "Accuracy (%) on 10 fixed later trials after seeing the first K trials of a held-out participant, and the mean over the four K values. Higher is better. Mean NLL over K is shown alongside (lower is better).",
+      "extra_columns": [
+        {
+          "key": "K1",
+          "label": "K = 1",
+          "decimals": 1
+        },
+        {
+          "key": "K5",
+          "label": "K = 5",
+          "decimals": 1
+        },
+        {
+          "key": "K10",
+          "label": "K = 10",
+          "decimals": 1
+        },
+        {
+          "key": "K20",
+          "label": "K = 20",
+          "decimals": 1
+        },
+        {
+          "key": "mean_nll",
+          "label": "Mean NLL",
+          "decimals": 3,
+          "higher_is_better": false,
+          "help": "Mean negative log-likelihood over the four K values. Lower is better. Not used for ranking."
+        }
+      ],
+      "notes": [
+        "The track ranks on the mean accuracy over the four K values. NLL is reported but not ranked: it rises with K for every model because the shortened transcripts are unlike the training data.",
+        "Evaluation noise is about 0.5 points at a single K: the two Minitaur-8B rows are the same released model loaded in two ways. Gaps of that size are ties.",
+        "All current entries were run by the maintainers, and no outside team has reproduced this track yet. The list of test trials is not published, because it is derived from the gated test split; scripts/build_psych101_lists.py rebuilds it from your own copy of that file. A submission is verified by re-scoring its predictions file against the maintainers' own list, which also checks that the script picked the same trials."
+      ],
+      "spec": "tracks/time_to_know.md"
+    },
+    {
+      "id": "eyebench_dyslexia",
+      "name": "EyeBench",
+      "title": "EyeBench: dyslexia from eye movements",
+      "metric": "AUROC",
+      "higher_is_better": true,
+      "decimals": 1,
+      "range": [
+        0,
+        100
+      ],
+      "task": "Tell from the eye movements of one reading trial whether the reader has dyslexia.",
+      "data": "The CopCo dyslexia task (CopCo_TYP) of EyeBench v1.0 (Shubi, Reich et al., NeurIPS 2025 Datasets and Benchmarks): 4,782 trials from 57 readers of Danish, 19 of them with dyslexia; the other 38 include 10 second-language readers. EyeBench's own 4 folds. CopCo is on OSF under CC BY 4.0 and is fetched by EyeBench's download scripts.",
+      "context": "The eye-movement recording of one trial: one reader reading one paragraph. No pooling over a reader's other trials.",
+      "scored_on": "Every test trial of each of EyeBench's 4 folds.",
+      "predictions": "CSV with columns regime, fold, reader_id, trial_id, score.",
+      "verifiable": true,
+      "verify_note": "The maintainers re-score the predictions file against labels and folds built from EyeBench's repository.",
+      "caption": "AUROC (x100) for detecting dyslexia per trial on CopCo with EyeBench's protocol: one AUROC per fold over all of its test trials, averaged over the 4 folds (EyeBench's Average column). Higher is better.",
+      "extra_columns": [
+        {
+          "key": "unseen_reader",
+          "label": "Unseen readers",
+          "decimals": 1,
+          "help": "AUROC on the test trials of readers who are in neither the training nor the validation part of the fold, on texts that are not new."
+        },
+        {
+          "key": "se",
+          "label": "± s.e.",
+          "decimals": 1,
+          "plain": true,
+          "help": "Standard error of the average AUROC over the 4 folds, from EyeBench's table."
+        }
+      ],
+      "notes": [
+        "Rival numbers are copied from EyeBench v1.0 (its results page and repository at commit ce87f38, read on 14 December 2026). EyeBench ran these models itself.",
+        "Dyslexia is a property of the reader, and 40 to 45% of each fold's test trials are in the unseen-text regime, where the reader was available during training or model selection. A model can score there by recognising the reader. For the question this board asks, how well a model does on a new person, read the unseen-readers column.",
+        "The test set is small: 4 folds and 57 readers. The top four published models (83.4, 82.9, 80.6, 80.2) have standard errors of 1.1 to 2.3, so gaps under about 2 points are ties.",
+        "EyeBench has no submission route for outside models. An entry here is self-evaluated on EyeBench's folds and is not an official EyeBench result.",
+        "Pooling a reader's trials before scoring is a different, reader-level task with much higher scores. It is not part of this track."
+      ],
+      "spec": "tracks/eyebench_dyslexia.md"
+    }
+  ]
+}

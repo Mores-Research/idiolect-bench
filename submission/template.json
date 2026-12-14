@@ -1,0 +1,23 @@
+{
+  "system_name": "My person model v1",
+  "team": "Lab or company name",
+  "contact_github": "your-github-handle",
+  "paper_or_repo_url": "https://example.org/my-paper",
+  "date": "2026-12-14",
+  "model_type": "person-model",
+  "base_model": "Maia-3 79M",
+  "params": 79000000,
+  "uses_external_data": false,
+  "scores": {
+    "chess": 57.5,
+    "psych101": null,
+    "time_to_know": {"K1": null, "K5": null, "K10": null, "K20": null},
+    "eyebench_dyslexia": null
+  },
+  "predictions_files": {"chess": "https://example.org/my_chess_predictions.csv"},
+  "declarations": {
+    "no_test_people_in_training": true,
+    "numbers_from_predictions_files": true
+  },
+  "notes": "Seeds, compute, training data, anything a reviewer should know."
+}

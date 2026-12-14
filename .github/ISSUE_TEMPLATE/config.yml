@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Leaderboard
+    url: https://mores-research.github.io/idiolect-bench/
+    about: See the current results and prepare a submission with the Submit tab.

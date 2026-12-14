@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idiolect: a benchmark for predicting individual human behaviour</title>
+<meta name="description" content="Idiolect ranks models on predicting one specific person's next action from a short history of their own behaviour. Open leaderboard with four tracks, open rules and open submissions.">
+<meta name="color-scheme" content="only light">
+<meta property="og:title" content="Idiolect: a benchmark for predicting individual human behaviour">
+<meta property="og:description" content="An open leaderboard for models that predict one person, not the average person.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="word" href="#leaderboard">Idiolect<span class="ver" id="ver"></span></a>
+    <nav class="tabs" id="nav" aria-label="Sections">
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#tracks">Tracks</a>
+      <a href="#protocol">Protocol</a>
+      <a href="#submit">Submit</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<p class="nojs">The tables and the submission form on this page are drawn by a script, and it did not run. The text below is complete. The results are in <code>leaderboard/entries.json</code> in the <a href="https://github.com/mores-research/idiolect-bench">benchmark repository</a>, and you can submit with the <a href="https://github.com/mores-research/idiolect-bench/issues/new?template=submission.yml">issue form on GitHub</a>.</p>
+
+<section class="page" id="s-leaderboard" aria-labelledby="h-lb">
+  <div class="title" id="titleblock">
+    <h1 id="h-lb">Idiolect: a benchmark for predicting individual human behaviour</h1>
+    <p class="byline">Maintained by Mores Research<span id="updated"></span></p>
+    <div class="abstract"><p><span class="sc">Abstract.</span> Most behavioural models are scored on how well they predict people on average. Idiolect scores how well a model predicts one person: given a short history of that person's own actions, what do they do next? The people a model is tested on are held out from everything its entrant trained; two limits on that are set out in the Protocol. The name borrows the linguists' word for one person's own way of speaking; here it stands for one person's own way of acting, so the benchmark is about behaviour, not writing style. Version 0.1 has four tracks: chess moves, choices in psychology experiments, how quickly a model learns a new person, and detecting dyslexia from eye movements. Each track is ranked on its own metric. Rival systems are listed even where they beat the maintainers' own entries, and numbers measured on a different sample are shown but never ranked.</p></div>
+  </div>
+  <nav class="switch" id="switch" aria-label="Track"></nav>
+  <div id="board"><p class="loading">Loading results…</p></div>
+</section>
+
+<section class="page" id="s-tracks" aria-labelledby="h-tr">
+  <div class="prose">
+    <h2 id="h-tr">Tracks</h2>
+    <p>Each track has its own data, test people and metric. A track never mixes numbers from different test samples. The summaries below are short; the full specification of each track, with file formats, is in the benchmark repository.</p>
+  </div>
+  <div id="trackcards"></div>
+</section>
+
+<section class="page" id="s-protocol" aria-labelledby="h-pr">
+  <div class="prose">
+    <h2 id="h-pr">Protocol</h2>
+
+    <h3>1. What is measured</h3>
+    <p>The tracks test on people who are held out from everything the entrant trains or tunes. Two limits apply. On chess, the frozen base models were trained by their authors on public Lichess games from a period that covers the test games, so a base model may have seen them; the track's notes and its 2026 column deal with this. On EyeBench, the average also covers known readers on new texts, so that track has a separate column for unseen readers. A person's early behaviour is the context a model may read; only their later behaviour is scored. No track scores identifying a person. A model may be a person model (it has a part that is specific to one person), a population model (one model for everybody) or a language model used as the predictor.</p>
+
+    <h3>2. Ranking</h3>
+    <ul>
+      <li>Each track is ranked separately, on its own metric, by each system's entry in that track.</li>
+      <li>Only numbers measured on the track's own test sample and protocol are ranked. Numbers from another sample, or from a subsample, are listed below the table as references.</li>
+      <li>Equal scores share a rank. A lead smaller than the run-to-run noise of a method is a tie, whatever the table order; where the noise is known it is given in the notes.</li>
+      <li>Equal means equal at the precision the track prints.</li>
+      <li>Version 0.1 gives no overall rank. One is planned for a later version (the unweighted mean of track ranks), once systems are ranked in three or more tracks.</li>
+    </ul>
+
+    <h3>3. Where a number comes from</h3>
+    <figure>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Label</th><th>Meaning</th><th>Ranked</th></tr></thead>
+          <tbody>
+            <tr><td class="st">Verified</td><td>An outside submission whose predictions files the maintainers re-scored with the reference scorer, getting the same numbers.</td><td>Yes</td></tr>
+            <tr><td class="st">Published</td><td>A number printed in a paper or on a benchmark's official results page, on the same test sample and protocol.</td><td>Yes</td></tr>
+            <tr><td class="st">Authors' results</td><td>Computed by the maintainers from per-task results that the authors released, on the same test sample and protocol. The number itself is not printed in their paper.</td><td>Yes</td></tr>
+            <tr><td class="st">Maintainer run</td><td>Someone else's model or method, run and scored by the maintainers.</td><td>Yes</td></tr>
+            <tr><td class="st">Maintainer entry</td><td>The maintainers' own model, run and scored by the maintainers. Marked with a dagger (†).</td><td>Yes</td></tr>
+            <tr><td class="st">Self-reported</td><td>A submission that has been checked for completeness but not yet re-scored. Also a maintainer entry whose predictions were not kept and so cannot be re-scored.</td><td>No</td></tr>
+            <tr><td class="st">Reference</td><td>Measured on a different test sample, a subsample, part of the tasks, or a different protocol. Also simple baselines shown for scale.</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <p>Which tracks an outside entry can be Verified on today: time-to-know and EyeBench, by re-scoring its predictions file. A Psych-101 score cannot be re-computed from a predictions file, so an outside entry there stays Self-reported until the maintainers re-run a released checkpoint; it is then ranked as a Maintainer run. On chess the list of test players is not published yet, so outside entries are listed as references until version 0.2.</p>
+
+    <h3>4. What a submission needs</h3>
+    <p>Exact scores, the predictions files that produced them, the model size and base model, what the model was trained on, and a public paper or repository link. No model code or weights are needed. Parameters are counted at prediction time and include every model in an ensemble and any frozen model.</p>
+
+    <h3>5. Maintainer entries</h3>
+    <p>Mores Research maintains this board and also enters its own models. Those entries are marked †. They are run and scored by the maintainers themselves and have not been checked by anyone else, so read them as the claims of an interested party. They follow the same rules as every other entry, and they are shown below any rival that scores better.</p>
+
+    <h3>6. Data and licences</h3>
+    <p>This project does not redistribute test data or held-out labels. Each track names the original source and how to get access. The Lichess database is CC0. CopCo is CC BY 4.0 and is fetched by EyeBench's own scripts. The Psych-101 test split is gated by its authors under CC BY-ND 4.0 with a condition not to redistribute it, and must be requested from them. Do not attach test data or gold labels to a submission.</p>
+    <p>The code in the repository is under the MIT licence. The leaderboard data and text are under CC BY 4.0. Rival numbers are copied from the cited sources.</p>
+
+    <h3>7. What can be reproduced today</h3>
+    <ul>
+      <li><b>Psych-101</b> and <b>EyeBench</b>: anyone can run them now, with data from the original sources.</li>
+      <li><b>Time-to-know</b>: a script rebuilds the list of test trials from your own copy of the gated Psych-101 test split. No outside team has reproduced the track yet.</li>
+      <li><b>Chess</b>: the list of test players is not published yet, so the track cannot be reproduced exactly. Results on your own sample of players are listed as references. Version 0.2 will move the track to the public Maia4All cohort.</li>
+      <li>Submitted predictions are re-scored by hand by the maintainers. There is no automatic re-scoring yet.</li>
+    </ul>
+
+    <h3>8. Scope</h3>
+    <p>Idiolect is for research on models that people choose to use on their own behaviour, in personal and clinical settings and with consent. It does not score identifying, tracking or profiling people, and submissions built for those uses are out of scope. A score on the dyslexia track is a research measurement on 57 volunteers, not a screening tool.</p>
+
+    <h3>9. Changes</h3>
+    <p>The board is a file in the repository, <code>leaderboard/entries.json</code>, so every change to it is a public commit with a history. Corrections are welcome as issues or pull requests, including corrections to rival numbers.</p>
+
+    <h3>10. Citation</h3>
+<pre class="block">@misc{idiolect2026,
+  title        = {Idiolect: a benchmark for predicting individual human behaviour},
+  author       = {{Mores Research}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/mores-research/idiolect-bench}},
+  note         = {Leaderboard v0.1}
+}</pre>
+    <p>Please also cite the sources each track builds on; they are listed in the track specifications.</p>
+  </div>
+</section>
+
+<section class="page" id="s-submit" aria-labelledby="h-su">
+  <div class="prose">
+    <h2 id="h-su">Submit results</h2>
+    <ol class="steps">
+      <li>Run your model on one or more tracks, following the specifications in the <a class="repo" href="https://github.com/mores-research/idiolect-bench">benchmark repository</a>.</li>
+      <li>Score your predictions files with <code>scripts/score.py</code>.</li>
+      <li>Fill in the form below. It checks the entry in your browser and opens a GitHub issue with the same fields filled in. Nothing is sent anywhere until you submit that issue.</li>
+      <li>Attach or link your predictions files in the issue. A bot checks the issue and replies within about a minute. A maintainer then lists the entry as Self-reported. On tracks that can be re-scored from a predictions file it becomes Verified once the maintainers have re-scored yours (see Protocol, section 3).</li>
+    </ol>
+  </div>
+  <form class="sub" id="form" novalidate>
+    <label>System name<input type="text" id="f_name" required maxlength="80" autocomplete="off"></label>
+    <label>Team, lab or developer<input type="text" id="f_team" required maxlength="120" autocomplete="organization"></label>
+    <label>Paper or repo URL<input type="url" id="f_url" required maxlength="300" placeholder="https://" autocomplete="url"></label>
+    <label>Model type<select id="f_type"><option value="person-model">Person model</option><option value="population-model">Population model</option><option value="llm">Language model</option><option value="other">Other</option></select></label>
+    <label>Base model<span>For example Maia-3 79M, Qwen2.5-1.5B, or none</span><input type="text" id="f_base" maxlength="120" autocomplete="off"></label>
+    <label>Parameters<span>At prediction time, counting every model used. For example 79M or 1.5B</span><input type="text" id="f_params" required maxlength="20" autocomplete="off"></label>
+    <fieldset class="full">
+      <legend>Scores (fill in the tracks you entered)</legend>
+      <div class="grid">
+        <label>Chess top-1 accuracy (%)<input type="text" id="f_chess" inputmode="decimal" autocomplete="off"></label>
+        <label>Psych-101 NLL<input type="text" id="f_psych101" inputmode="decimal" autocomplete="off"></label>
+        <label>Time-to-know accuracy (%)<span>At K = 1, 5, 10, 20, separated by commas</span><input type="text" id="f_ttk" placeholder="54.3, 55.8, 57.8, 58.8" autocomplete="off"></label>
+        <label>EyeBench dyslexia AUROC<span>On a 0 to 100 scale</span><input type="text" id="f_eye" inputmode="decimal" autocomplete="off"></label>
+      </div>
+    </fieldset>
+    <label class="full">Predictions files<span>One link per scored track. You can also attach the files in the GitHub issue.</span><textarea id="f_preds" maxlength="2000" placeholder="chess: https://..."></textarea></label>
+    <label class="full">Notes<span>Seeds, compute, deviations from the protocol, and what the model was trained on. Shown on the board.</span><textarea id="f_notes" maxlength="1000"></textarea></label>
+    <label class="chk full"><input type="checkbox" id="f_a1"> Test people were not used for training or tuning, from any source.</label>
+    <label class="chk full"><input type="checkbox" id="f_a2"> The numbers come from the predictions files I attach or link.</label>
+    <label class="chk full"><input type="checkbox" id="f_ext"> I used external data beyond the track's training split (described in the notes).</label>
+    <div class="full row"><button class="b p" type="submit">Check and prepare submission</button><span id="ferr" class="err" role="alert"></span></div>
+  </form>
+  <div class="out" id="out" tabindex="-1" hidden>
+    <p class="ok" id="outmsg"></p>
+    <div class="row"><a class="b p" id="ghlink" href="#" target="_blank" rel="noopener">Open the GitHub submission issue</a><button class="b" type="button" id="copyjson">Copy as JSON</button></div>
+    <pre class="block" id="json" tabindex="0"></pre>
+  </div>
+</section>
+<p class="vh" id="live" role="status"></p>
+</main>
+
+<footer><div class="wrap">Idiolect<span id="footver"></span> · maintained by Mores Research · <a class="repo" href="https://github.com/mores-research/idiolect-bench">source and data on GitHub</a> · code under the MIT licence, leaderboard data and text under CC BY 4.0<span id="build"></span></div></footer>
+
+<script src="app.js"></script>
+<script>if (!window.IdiolectReady) document.documentElement.className = '';</script>
+</body>
+</html>

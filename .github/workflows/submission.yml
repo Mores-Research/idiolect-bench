@@ -1,0 +1,175 @@
+name: Submission
+
+# 1. "check": when a submission issue is opened or edited, read the form, validate it and reply.
+# 2. "decide": when a maintainer adds the label accepted / verified / verified:<track> / rejected,
+#    update leaderboard/entries.json, push the change and redeploy the site.
+#
+# Security notes. Issue text is untrusted. It is never placed into a shell command: the scripts
+# read it from the event file, and values needed by a step are passed through the environment.
+# The bot's replies show issue text only inside a code block. "issues" workflows always run the
+# workflow file and the scripts from the default branch, never from a pull request.
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+
+permissions: {}
+
+jobs:
+  check:
+    name: Check the form
+    if: >-
+      contains(github.event.issue.labels.*.name, 'submission') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'submission')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: submission-check-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read and validate the form
+        id: parse
+        run: python3 scripts/parse_issue.py --event "$GITHUB_EVENT_PATH" --out "$RUNNER_TEMP/submission.json" --comment "$RUNNER_TEMP/comment.md"
+      - name: Reply on the issue (one comment, updated in place)
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" --paginate \
+                 --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- idiolect-bot:validation -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/comment.md" --silent
+          else
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
+          fi
+      - name: Label the result
+        env:
+          VALID: ${{ steps.parse.outputs.valid }}
+        run: |
+          gh label create valid --repo "$GITHUB_REPOSITORY" --color 1a7f37 --description "The form passed the automatic check" 2>/dev/null || true
+          gh label create needs-fix --repo "$GITHUB_REPOSITORY" --color 9a6700 --description "The form needs changes from the submitter" 2>/dev/null || true
+          if [ "$VALID" = "true" ]; then
+            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label valid --remove-label needs-fix
+          else
+            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label needs-fix --remove-label valid
+          fi
+
+  decide:
+    name: Apply a maintainer decision
+    # The label names are a fixed list, so a label can never carry anything else into the steps below.
+    if: >-
+      github.event.action == 'labeled' &&
+      contains(fromJSON('["accepted", "verified", "verified:chess", "verified:psych101", "verified:time_to_know", "verified:eyebench_dyslexia", "rejected"]'), github.event.label.name) &&
+      contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    # No concurrency group on purpose: a queue keeps only one waiting run and would drop the others
+    # without a word. Runs that overlap are handled by the retry loop in "Update the board".
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      ISSUE_URL: ${{ github.event.issue.html_url }}
+      LABEL: ${{ github.event.label.name }}
+      SENDER: ${{ github.event.sender.login }}
+      BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Only maintainers with write access may decide
+        run: |
+          perm=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$SENDER/permission" --jq .permission 2>/dev/null || echo none)
+          case "$perm" in
+            admin|write) echo "$SENDER has $perm access." ;;
+            *)
+              gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --remove-label "$LABEL" || true
+              gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "The \`$LABEL\` label was removed: only maintainers with write access can decide on a submission."
+              echo "::error::$SENDER ($perm) may not decide on submissions."
+              exit 1 ;;
+          esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Read the form as it was when the label was applied
+        run: python3 scripts/parse_issue.py --event "$GITHUB_EVENT_PATH" --out "$RUNNER_TEMP/submission.json"
+      - name: Update the board, commit and push
+        id: update
+        env:
+          SUB: ${{ runner.temp }}/submission.json
+          RESULT: ${{ runner.temp }}/result.txt
+          CHECK: ${{ runner.temp }}/check.txt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ok=false; changed=false; why=""
+          # Each attempt starts from the newest board, so a decision on another issue that landed in
+          # between is kept and this one is applied on top of it.
+          for attempt in 1 2 3 4; do
+            if ! { git fetch --quiet origin "$BRANCH" && git reset --quiet --hard "origin/$BRANCH"; }; then
+              why="The repository could not be fetched."; sleep $((attempt * 2)); continue
+            fi
+            rm -f "$CHECK"; why=""
+            case "$LABEL" in
+              accepted)   python3 scripts/update_board.py accept --submission "$SUB" --issue-url "$ISSUE_URL" ;;
+              verified)   python3 scripts/update_board.py verify --submission "$SUB" --issue-url "$ISSUE_URL" ;;
+              verified:*) python3 scripts/update_board.py verify --submission "$SUB" --issue-url "$ISSUE_URL" --tracks "${LABEL#verified:}" ;;
+              rejected)   python3 scripts/update_board.py reject --issue "$ISSUE" ;;
+            esac > "$RESULT" 2>&1 || break
+            python3 scripts/check_entries.py > "$CHECK" 2>&1 || break
+            git add leaderboard/entries.json submissions
+            if git diff --cached --quiet; then ok=true; break; fi
+            git commit --quiet -m "Board: $LABEL submission #$ISSUE"
+            if git push --quiet origin "HEAD:$BRANCH"; then ok=true; changed=true; break; fi
+            why="The change could not be pushed after $attempt attempt(s)."; sleep $((attempt * 2))
+          done
+          if [ -f "$RESULT" ]; then cat "$RESULT"; fi
+          if [ -f "$CHECK" ]; then cat "$CHECK"; fi
+          if [ "$ok" = false ] && [ -n "$why" ]; then echo "$why" >> "$RESULT"; fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+      - name: Redeploy the site
+        if: steps.update.outputs.changed == 'true'
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+      - name: Reply and tidy up
+        if: always() && steps.update.outcome != 'skipped'
+        env:
+          OK: ${{ steps.update.outputs.ok }}
+          CHANGED: ${{ steps.update.outputs.changed }}
+        run: |
+          owner=$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          site="https://$owner.github.io/${GITHUB_REPOSITORY#*/}/"
+          if [ "$OK" = "true" ]; then
+            {
+              cat "$RUNNER_TEMP/result.txt"
+              if [ "$CHANGED" = "true" ]; then
+                echo
+                echo "The [leaderboard]($site) updates in a few minutes."
+              fi
+            } > "$RUNNER_TEMP/reply.md"
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
+            if [ "$LABEL" = "rejected" ]; then
+              for old in accepted verified verified:chess verified:psych101 verified:time_to_know verified:eyebench_dyslexia; do
+                gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --remove-label "$old" 2>/dev/null || true
+              done
+              gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason "not planned"
+            fi
+          else
+            {
+              echo "The \`$LABEL\` label could not be applied, so the board was not changed and the label was removed."
+              echo
+              echo '````text'
+              sed 's/`\{3,\}/'"'''"'/g' "$RUNNER_TEMP/result.txt" 2>/dev/null || true
+              if [ -f "$RUNNER_TEMP/check.txt" ]; then sed 's/`\{3,\}/'"'''"'/g' "$RUNNER_TEMP/check.txt"; fi
+              echo '````'
+            } > "$RUNNER_TEMP/reply.md"
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
+            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --remove-label "$LABEL" || true
+            exit 1
+          fi

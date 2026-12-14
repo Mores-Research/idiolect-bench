@@ -1,0 +1,182 @@
+/* Idiolect leaderboard. Paper-like, light only, no framework. */
+:root {
+  color-scheme: only light;
+  --ink: #111;
+  --mut: #595959;
+  --rule: #111;
+  --hair: #cfcfcf;
+  --link: #1a3f8f;
+  --soft: #f6f5f1;
+  --serif: "Source Serif 4", "Source Serif Pro", Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: #fff; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: #fff; color: var(--ink);
+  font: 17px/1.55 var(--serif); font-optical-sizing: auto;
+  font-variant-numeric: lining-nums; overflow-x: clip;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: max(4vw, 18px); }
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+p { margin: 0 0 .8em; }
+h1, h2, h3 { font-weight: 600; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(27px, 4.2vw, 38px); letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 24px; margin: 0 0 .5em; }
+h3 { font-size: 18.5px; margin: 1.6em 0 .35em; }
+.sc { font-variant-caps: small-caps; letter-spacing: .03em; font-weight: 600; }
+.mut { color: var(--mut); }
+code, pre { font-family: var(--mono); font-size: .82em; }
+code { background: var(--soft); padding: 1px 4px; overflow-wrap: anywhere; }
+
+/* Masthead and tabs */
+.mast { border-bottom: 1.5px solid var(--rule); }
+.bar { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 22px; padding-block: 13px 0; }
+.word { font-size: 23px; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: -.01em; padding-bottom: 11px; }
+.word .ver { font-size: 14px; font-weight: 400; color: var(--mut); margin-left: 6px; }
+nav.tabs { display: flex; flex-wrap: wrap; gap: 0 4px; margin-left: auto; }
+nav.tabs a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px;
+  color: var(--ink); text-decoration: none; font-size: 16.5px;
+  border-bottom: 3px solid transparent; margin-bottom: -1.5px;
+}
+nav.tabs a:hover { border-bottom-color: var(--hair); }
+nav.tabs a[aria-current] { border-bottom-color: var(--ink); font-weight: 600; }
+
+main { padding-block: 34px 60px; }
+/* The tabs hide sections only while the script runs. Without it every section shows, one after another. */
+html.js section.page { display: none; }
+html.js section.page.on { display: block; }
+section.page + section.page { margin-top: 48px; }
+html.js section.page + section.page { margin-top: 0; }
+.nojs { border: .75px solid var(--rule); padding: 10px 14px; margin: 0 0 28px; font-size: 15.5px; }
+html.js .nojs, html:not(.js) .loading, html:not(.js) form.sub, html:not(.js) nav.switch, html:not(.js) #trackcards { display: none; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Title block, like the top of a paper */
+.title { text-align: center; margin: 6px auto 30px; max-width: 760px; }
+.byline { margin: 12px 0 0; color: var(--mut); font-size: 15.5px; }
+.abstract { text-align: justify; hyphens: auto; margin: 20px auto 0; max-width: 640px; font-size: 15.8px; line-height: 1.5; }
+.abstract p { margin: 0; }
+.title[hidden] { display: none; }
+.thead { margin: 0 0 18px; max-width: 760px; }
+.thead h2 { margin: 0 0 .3em; }
+.thead p { margin: 0; color: #333; }
+
+/* Track switcher */
+.switch { display: flex; flex-wrap: wrap; gap: 0 6px; border-bottom: .75px solid var(--rule); margin: 0 0 22px; }
+.switch a {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 12px 0 0; margin-right: 8px;
+  color: var(--mut); text-decoration: none; font-size: 16px; border-bottom: 2px solid transparent; margin-bottom: -.75px;
+}
+.switch a:hover { color: var(--ink); }
+.switch a[aria-current] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+
+.ctl { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 0 0 16px; font-size: 15px; color: var(--mut); }
+.ctl label { display: inline-flex; align-items: center; gap: 7px; }
+.ctl .push { margin-left: auto; }
+select, input, textarea, button { font: inherit; color: var(--ink); }
+select, input[type=text], input[type=url], input[type=date], textarea {
+  border: .75px solid #8a8a8a; border-radius: 0; background: #fff; padding: 7px 9px; min-height: 40px;
+}
+.ctl select { min-height: 34px; padding: 3px 6px; font-size: 15px; }
+input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--ink); margin: 0; }
+button.b, a.b {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 15px;
+  border: .75px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; font-size: 15.5px;
+}
+button.b.p, a.b.p { background: var(--ink); color: #fff; }
+button.link { border: 0; background: none; padding: 0; color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font-size: inherit; }
+
+/* Tables in the booktabs manner: three horizontal rules, no vertical rules */
+.scroll { overflow-x: auto; container-type: inline-size; }
+/* Keep a table's caption readable while a wide table scrolls sideways on a small screen. */
+caption .cap { display: block; position: sticky; left: 0; max-width: 100cqw; }
+figure { margin: 0 0 30px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.2px; line-height: 1.4; font-variant-numeric: lining-nums tabular-nums; }
+caption, figcaption { caption-side: top; text-align: left; font-size: 15.2px; line-height: 1.45; padding: 0 0 9px; color: var(--ink); }
+figcaption.below { padding: 9px 0 0; }
+caption b, figcaption b { font-weight: 600; }
+thead th {
+  border-top: 1.5px solid var(--rule); border-bottom: .75px solid var(--rule);
+  text-align: left; font-weight: 600; padding: 7px 7px; vertical-align: bottom; white-space: nowrap;
+}
+tbody td { padding: 6px 7px; vertical-align: top; }
+tbody tr:first-child td { padding-top: 9px; }
+tbody tr:last-child td { border-bottom: 1.5px solid var(--rule); padding-bottom: 9px; }
+th:first-child, td:first-child { padding-left: 2px; }
+th:last-child, td:last-child { padding-right: 2px; }
+.num { text-align: right; white-space: nowrap; }
+th.num { text-align: right; }
+.nw { white-space: nowrap; }
+td.sys { min-width: 12em; }
+td small { display: block; color: var(--mut); font-size: 13.4px; line-height: 1.35; }
+td.sys a { color: var(--ink); text-decoration-color: #9a9a9a; }
+.best { font-weight: 700; }
+tr.mid td { border-top: .75px solid var(--rule); padding-top: 9px; }
+tr.grp td { border-top: .75px solid var(--rule); padding: 8px 2px 2px; font-size: 13.6px; color: var(--mut); }
+tr.unranked td { color: var(--mut); }
+tr.unranked td.sys a { color: var(--mut); }
+.st { font-variant-caps: all-small-caps; letter-spacing: .04em; font-size: 15px; white-space: nowrap; }
+sup { font-size: .72em; line-height: 0; }
+sup a { text-decoration: none; }
+.fn { font-size: 14px; line-height: 1.45; color: #333; margin: 10px 0 0; padding: 0; list-style: none; }
+.fn li { margin: 0 0 5px; padding-left: 1.4em; text-indent: -1.4em; }
+.fn li:target { background: var(--soft); }
+.fn .k { display: inline-block; width: 1.4em; text-indent: 0; font-style: italic; }
+.note { font-size: 14.6px; color: #333; }
+.chart svg { width: 100%; height: auto; display: block; font-family: var(--serif); }
+
+/* Text pages */
+.prose { max-width: 720px; }
+.prose h2 { margin-top: 1.5em; }
+.prose h2:first-child { margin-top: 0; }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 .9em; }
+.prose li { margin: 0 0 .35em; }
+dl.spec { display: grid; grid-template-columns: 9.5em 1fr; gap: 5px 16px; margin: .5em 0 0; font-size: 15.8px; }
+dl.spec dt { color: var(--mut); }
+dl.spec dd { margin: 0; }
+.track { border-top: .75px solid var(--rule); padding: 18px 0 20px; }
+.track:first-of-type { border-top: 1.5px solid var(--rule); }
+.track h3 { margin-top: 0; font-size: 20px; }
+pre.block { background: var(--soft); padding: 12px 14px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: .4em 0 1em; font-size: 13.2px; line-height: 1.5; }
+
+/* Submit form */
+ol.steps { padding-left: 1.3em; max-width: 720px; }
+ol.steps li { margin: 0 0 .5em; }
+form.sub { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px 22px; max-width: 860px; margin-top: 22px; }
+form.sub .full { grid-column: 1 / -1; }
+form.sub label { display: grid; gap: 4px; font-size: 15.5px; font-weight: 600; align-content: start; }
+form.sub label span { font-weight: 400; color: var(--mut); font-size: 13.8px; line-height: 1.35; }
+form.sub input, form.sub select, form.sub textarea { width: 100%; font-size: 16px; }
+form.sub textarea { min-height: 88px; resize: vertical; }
+form.sub label.chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+form.sub label.chk input { width: 18px; height: 18px; min-height: 0; margin-top: 3px; flex: none; }
+fieldset { border: 0; border-top: .75px solid var(--rule); padding: 12px 0 0; margin: 4px 0 0; }
+legend { font-weight: 600; padding: 0 8px 0 0; font-size: 15.5px; }
+fieldset .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px 22px; }
+.row { display: flex; gap: 10px 14px; flex-wrap: wrap; align-items: center; }
+.err { color: #8f1d1d; font-size: 15px; }
+.ok { font-size: 15.5px; }
+.out { border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); padding: 16px 0; margin-top: 26px; max-width: 860px; }
+.out:focus { outline: none; }
+
+footer { border-top: .75px solid var(--rule); padding-block: 18px 30px; font-size: 14.2px; color: var(--mut); }
+footer a { color: var(--mut); }
+.loading, .fail { text-align: center; color: var(--mut); padding: 60px 0; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  nav.tabs { margin-left: -13px; width: 100%; }
+  .word { padding-bottom: 0; }
+  .abstract { text-align: left; hyphens: manual; }
+  dl.spec { grid-template-columns: 1fr; gap: 0; }
+  dl.spec dt { margin-top: 8px; font-size: 14px; }
+  table { font-size: 14.2px; }
+}
+@media print {
+  .mast nav, .ctl, footer { display: none; }
+  html.js section.page, section.page { display: block; page-break-after: always; margin-top: 0; }
+}
