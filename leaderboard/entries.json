@@ -984,39 +984,6 @@
           "notes": "One of EyeBench's three baselines; shown for scale, not ranked."
         }
       }
-    },
-    {
-      "id": "sub-1",
-      "name": "TEST ENTRY (delete me)",
-      "team": "Example Lab",
-      "maintainer": false,
-      "type": "person-model",
-      "url": "https://example.org/paper",
-      "base_model": "Maia-3 79M",
-      "results": {
-        "chess": {
-          "score": 57.5,
-          "status": "self-reported",
-          "date": "2026-12-14",
-          "params": 79000000,
-          "notes": "Two seeds.",
-          "source": "https://github.com/Mores-Research/idiolect-bench/issues/1"
-        },
-        "time_to_know": {
-          "score": 56.675,
-          "status": "verified",
-          "date": "2026-12-14",
-          "params": 79000000,
-          "extra": {
-            "K1": 54.3,
-            "K5": 55.8,
-            "K10": 57.8,
-            "K20": 58.8
-          },
-          "notes": "Two seeds.",
-          "source": "https://github.com/Mores-Research/idiolect-bench/issues/1"
-        }
-      }
     }
   ]
 }
